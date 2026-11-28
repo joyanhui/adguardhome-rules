@@ -133,6 +133,7 @@
 [/agro.hk/]https://d-o-h.you-cf-domain.com/your-suffix
 [/ai.dev/]https://d-o-h.you-cf-domain.com/your-suffix
 [/ai.studio/]https://d-o-h.you-cf-domain.com/your-suffix
+[/aicu.cc/]https://d-o-h.you-cf-domain.com/your-suffix
 [/aidc.com.tw/]https://d-o-h.you-cf-domain.com/your-suffix
 [/aihub.top/]https://d-o-h.you-cf-domain.com/your-suffix
 [/aiosearch.com/]https://d-o-h.you-cf-domain.com/your-suffix
@@ -959,6 +960,7 @@
 [/daliulian.org/]https://d-o-h.you-cf-domain.com/your-suffix
 [/danbooru.donmai.us/]https://d-o-h.you-cf-domain.com/your-suffix
 [/danke4china.net/]https://d-o-h.you-cf-domain.com/your-suffix
+[/danmakus.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/darmau.co/]https://d-o-h.you-cf-domain.com/your-suffix
 [/darpa.mil/]https://d-o-h.you-cf-domain.com/your-suffix
 [/darrenliuwei.com/]https://d-o-h.you-cf-domain.com/your-suffix
@@ -3417,6 +3419,7 @@
 [/southnews.com.tw/]https://d-o-h.you-cf-domain.com/your-suffix
 [/southpark.cc.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/sowers.org.hk/]https://d-o-h.you-cf-domain.com/your-suffix
+[/spacedesk.net/]https://d-o-h.you-cf-domain.com/your-suffix
 [/spaceforce.mil/]https://d-o-h.you-cf-domain.com/your-suffix
 [/spaces.hightail.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/spacex.com/]https://d-o-h.you-cf-domain.com/your-suffix
