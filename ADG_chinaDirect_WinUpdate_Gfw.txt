@@ -1496,8 +1496,6 @@
 [/123hala.com/]tls://dot.pub
 [/123hao.com/]tls://dot.pub
 [/123huaiyun.com/]tls://dot.pub
-[/123juzi.com/]tls://dot.pub
-[/123juzi.net/]tls://dot.pub
 [/123kanfang.com/]tls://dot.pub
 [/123langlang.com/]tls://dot.pub
 [/123lm.com/]tls://dot.pub
@@ -8537,6 +8535,7 @@
 [/95xiu.com/]tls://dot.pub
 [/95ye.com/]tls://dot.pub
 [/95yijing.com/]tls://dot.pub
+[/95ykf.com/]tls://dot.pub
 [/960123.com/]tls://dot.pub
 [/960638.com/]tls://dot.pub
 [/96090090.com/]tls://dot.pub
@@ -19774,6 +19773,7 @@
 [/chatopera.com/]tls://dot.pub
 [/chatppt.com/]tls://dot.pub
 [/chatqp.net/]tls://dot.pub
+[/chatterflycdn.com/]tls://dot.pub
 [/chatvgx.com/]tls://dot.pub
 [/chatyygpt.com/]tls://dot.pub
 [/chawo.com/]tls://dot.pub
@@ -20800,6 +20800,7 @@
 [/chinahosesupply.com/]tls://dot.pub
 [/chinahotelgz.com/]tls://dot.pub
 [/chinahpa.org/]tls://dot.pub
+[/chinahpsy.com/]tls://dot.pub
 [/chinahqjjw.com/]tls://dot.pub
 [/chinahr.com/]tls://dot.pub
 [/chinahrt.com/]tls://dot.pub
@@ -63520,6 +63521,7 @@
 [/meiyujt.net/]tls://dot.pub
 [/meiyuko.com/]tls://dot.pub
 [/meiyuwang.com/]tls://dot.pub
+[/meizgd.com/]tls://dot.pub
 [/meizhan.com/]tls://dot.pub
 [/meizhandian.com/]tls://dot.pub
 [/meizhanggui.cc/]tls://dot.pub
@@ -72942,7 +72944,9 @@
 [/qifeng-safety.com/]tls://dot.pub
 [/qifeng.com/]tls://dot.pub
 [/qifenxiao.com/]tls://dot.pub
+[/qifu.com/]tls://dot.pub
 [/qifu.me/]tls://dot.pub
+[/qifu.tech/]tls://dot.pub
 [/qifuip.com/]tls://dot.pub
 [/qigonggate.com/]tls://dot.pub
 [/qigongworld.net/]tls://dot.pub
@@ -83074,6 +83078,7 @@
 [/styles-sys.com/]tls://dot.pub
 [/stzc.com/]tls://dot.pub
 [/stztz.com/]tls://dot.pub
+[/stzy.com/]tls://dot.pub
 [/stzzx.com/]tls://dot.pub
 [/su-jiao.com/]tls://dot.pub
 [/su-long.com/]tls://dot.pub
@@ -90900,6 +90905,7 @@
 [/viczz.com/]tls://dot.pub
 [/vid12060hl.com/]tls://dot.pub
 [/viday.org/]tls://dot.pub
+[/vidda.tv/]tls://dot.pub
 [/videaba.com/]tls://dot.pub
 [/videasoft.com/]tls://dot.pub
 [/video-study.com/]tls://dot.pub
