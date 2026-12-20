@@ -33041,6 +33041,7 @@
 [/flash8.net/]tls://dot.pub
 [/flash8f.com/]tls://dot.pub
 [/flashcat.cloud/]tls://dot.pub
+[/flashduty.com/]tls://dot.pub
 [/flashgame163.com/]tls://dot.pub
 [/flashgene.com/]tls://dot.pub
 [/flashkrypton.com/]tls://dot.pub
