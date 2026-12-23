@@ -3,3 +3,4 @@
 - ADG_Only_Gfw.txt 通用性好：使用指定的doh解析gfw的域名，使用其他dns解析其他域名
 
 
+- ADG_hongguo_filter.txt 红果等国内App广告过滤规则，定时同步上游 abclq/home-dns-adblock 原样复制，不手工维护
