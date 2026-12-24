@@ -90,50 +90,48 @@ dot因为端口特殊的问题基本都不稳定，doh的话 cloudclare在多数
 
 #### 创建一个自动更新adguard上游dns规则文件的脚本
 
-创建一个自动更新脚本 比如
-```sh
-# 这是你打算储存脚本文件的路径,先确保目录存在
-nano /overlay/data/adguard_upstream_dns_file_update.sh
-```
- 内容如下
-```sh
-#!/bin/sh
+直接使用本仓库提供的脚本 [scripts/adguard_upstream_dns_file_update.sh](https://github.com/joyanhui/adguardhome-rules/blob/main/scripts/adguard_upstream_dns_file_update.sh)，把它保存为 `/overlay/data/adguard_upstream_dns_file_update.sh`，然后只改脚本开头的三个变量：
 
-# 定义路径变量 这是你打算储存规则文件的路径,先确保目录存在
-DNS_FILE_PATH="/overlay/data/adguard_upstream_dns_file.txt"
-rm -rf "$DNS_FILE_PATH" # 删除旧文件
-# 下载新规则文件
-wget "https://你的githubProxy代理站地址/https://raw.githubusercontent.com/joyanhui/adguardhome-rules/refs/heads/release_file/ADG_chinaDirect_WinUpdate_Gfw.txt" -O "$DNS_FILE_PATH"
-# 替换为你的doh域名和后缀
-sed -i 's/d-o-h.you-cf-domain.com/你的doh域名部分/g' "$DNS_FILE_PATH"
-sed -i 's/your-suffix/你的doh后缀部分/g' "$DNS_FILE_PATH"
-# 重启adguardhome
-/etc/init.d/adguardhome restart
-```
+- `RULE_URL`：规则文件的下载地址
+- `DOH_URL`：你自己的 doh 完整地址，例如 `https://dns.cloudflare.com/dns-query`
+- `DNS_FILE_PATH`：规则文件保存路径，默认 `/overlay/data/adguard_upstream_dns_file.txt`
+
+不要自己改成先删除旧文件再下载的写法。旧写法一旦下载失败，规则文件就会变成空文件，adguardhome 只剩下默认上游，国内网站会大面积解析失败。仓库脚本的顺序是固定的：
+
+1. 先下载到临时文件，下载失败直接退出，旧规则文件不动，也不重启 adguardhome
+2. 在临时文件上替换 doh 占位地址，并把 `tls://dot.pub` 换成 dnspod 的 IP 形式 doh `https://120.53.53.53/dns-query`，避免路由器上还有 mihomo 之类劫持 53 端口时，dot.pub 被解析成假地址导致国内域名解析失败
+3. 检查新文件行数不少于 `MIN_LINES`（默认 50000，适合 ADG_chinaDirect_WinUpdate_Gfw.txt，换用其他规则文件时按实际行数改），且占位地址已经全部替换掉，检查不过就退出，旧文件不动
+4. 全部检查通过后，先把旧文件备份为同名 `.bak`，再用新文件替换，最后才重启 adguardhome
 
 如果你没有自己的私有githubPoryx和doh
 
 - GithubProxy
-  - `https://你的githubProxy代理站地址/` 修改为 `https://goppx.com/`。也可以把wget的完整地址更换为
+  - 把 `RULE_URL` 开头的 `https://你的githubProxy代理站地址/` 修改为 `https://goppx.com/`。也可以把 `RULE_URL` 完整更换为
   - `https://joyanhui.github.io/adguardhome-rules/ADG_chinaDirect_WinUpdate_Gfw.txt`
   - `https://gcore.jsdelivr.net/gh/joyanhui/adguardhome-rules@release_file/ADG_chinaDirect_WinUpdate_Gfw.txt`
   - `https://testingcf.jsdelivr.net/gh/joyanhui/adguardhome-rules@release_file/ADG_chinaDirect_WinUpdate_Gfw.txt`
   - `https://cdn.jsdmirror.com/gh/joyanhui/adguardhome-rules@release_file/ADG_chinaDirect_WinUpdate_Gfw.txt`
 - 无污染的dns,udp/tcp无可用的，tls不稳定，目前只有cloudflare的多数时间和地区可用。强烈建议自建
-  - `你的doh域名部分` 可以修改为 `dns.cloudflare.com` `你的doh后缀部分` 修改为`dns-query`
+  - `DOH_URL` 可以修改为 `https://dns.cloudflare.com/dns-query`
 
 [[joyanhui/adguardhome-rules/tree/release_file]](https://github.com/joyanhui/adguardhome-rules/tree/release_file) 分支中有多个每日自动更新的规则文件，选择其中一个适合你的
 
 你需要根据你的情况修改一下 里面两个地址 以及文件路径。如果不是openwrt还需要修改对应的重启adgurd的命令
 
-运行一次 `sh /overlay/data/adguard_upstream_dns_file_update.sh`,然后自己检查获取到的adguard_upstream_dns_file.txt这个文件是否正常。
+运行一次 `sh /overlay/data/adguard_upstream_dns_file_update.sh`,然后自己检查获取到的adguard_upstream_dns_file.txt这个文件是否正常，行数应该在十万行左右，脚本输出也会打印行数。
 
-如果你中间运行出错了，导致dns全部失效 可以执行下面命令恢复dns基本的运行
+如果你中间运行出错了，导致dns全部失效，可以先用备份恢复，再重启 adguardhome：
 
 ```sh
-echo '114.114.114.114
-223.6.6.6
-'>/overlay/data/adguard_upstream_dns_file.txt
+cp /overlay/data/adguard_upstream_dns_file.txt.bak /overlay/data/adguard_upstream_dns_file.txt
+/etc/init.d/adguardhome restart
+```
+
+没有备份时，可以执行下面命令恢复dns基本的运行
+
+```sh
+printf '114.114.114.114\n223.6.6.6\n' > /overlay/data/adguard_upstream_dns_file.txt
+/etc/init.d/adguardhome restart
 ```
 
 ### 添加到计划任务

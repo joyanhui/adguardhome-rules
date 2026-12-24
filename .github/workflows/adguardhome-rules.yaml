@@ -5,29 +5,34 @@ on:
     - cron: '20 23 * * *' # 北京时间每天早上7点运行（UTC时间前一天23:00）
   workflow_dispatch: # 允许手动触发
 
+permissions:
+  contents: write
+
 jobs:
   update_rules:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           ref: release_file # 检出 release_file 分支
 
       - name: Download and process rules
         run: |
-          echo "清理分支..."
-          rm -rf ./*
-          rm -rf .github
-          echo "下载和处理所需文件..."
-          wget "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/direct-list.txt" -O /tmp/adg_tmp_direct.txt
-          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]tls:\/\/dot.pub/g" -i /tmp/adg_tmp_direct.txt
+          curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/direct-list.txt" -o /tmp/adg_tmp_direct.txt
+          test -s /tmp/adg_tmp_direct.txt
+          [ "$(wc -l < /tmp/adg_tmp_direct.txt)" -ge 50000 ]
+          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_direct.txt
 
-          wget "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/win-update.txt" -O /tmp/adg_tmp_winupdate.txt
-          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]tls:\/\/dot.pub/g" -i /tmp/adg_tmp_winupdate.txt
+          curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/win-update.txt" -o /tmp/adg_tmp_winupdate.txt
+          test -s /tmp/adg_tmp_winupdate.txt
+          [ "$(wc -l < /tmp/adg_tmp_winupdate.txt)" -ge 100 ]
+          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_winupdate.txt
 
-          wget "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/gfw.txt" -O /tmp/adg_tmp_gfw.txt
+          curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/gfw.txt" -o /tmp/adg_tmp_gfw.txt
+          test -s /tmp/adg_tmp_gfw.txt
+          [ "$(wc -l < /tmp/adg_tmp_gfw.txt)" -ge 1000 ]
           sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/d-o-h.you-cf-domain.com\/your-suffix/g" -i /tmp/adg_tmp_gfw.txt
 
           echo "合并获取 ADG_chinaDirect_WinUpdate_Gfw ..."
@@ -43,27 +48,30 @@ jobs:
           https://dns.cloudflare.com/dns-query
           https://d-o-h.you-cf-domain.com/your-suffix
           " >> ADG_chinaDirect_WinUpdate_Gfw.txt
+          [ "$(wc -l < ADG_chinaDirect_WinUpdate_Gfw.txt)" -ge 50000 ]
 
           echo "合并获取 ADG_Only_Gfw ..."
           cat /tmp/adg_tmp_gfw.txt > ADG_Only_Gfw.txt
-          echo "补充一下未匹配域名的上游dns ADG_chinaDirect_WinUpdate_Gfw..."
+          echo "补充一下未匹配域名的上游dns ADG_Only_Gfw..."
           echo "#----
-          tls://dot.360.cn
-          quic://dns.alidns.com:853
-          tls://dot.pub
+          https://120.53.53.53/dns-query
+          https://223.5.5.5/dns-query
           https://dns.cloudflare.com/dns-query
           https://d-o-h.you-cf-domain.com/your-suffix
           " >> ADG_Only_Gfw.txt
+          [ "$(wc -l < ADG_Only_Gfw.txt)" -ge 1000 ]
 
       - name: Commit and push changes
         run: |
           echo "## 规则文件清单
-          - ADG_chinaDirect_WinUpdate_Gfw.txt 只适合性能尚可的设备：使用dnspod的doh解析国内可直链域名和win更新域名，使用指定的doh解析gfw域名，未配置的使用后续可用的doh域名。也是我自己用在RAX3000M(1G+32G)的规则文件。
+          - ADG_chinaDirect_WinUpdate_Gfw.txt 只适合性能尚可的设备：使用dnspod的doh（https://120.53.53.53/dns-query，IP形式，不依赖域名解析）解析国内可直链域名和win更新域名，使用指定的doh解析gfw域名，未配置的使用后续可用的doh域名。也是我自己用在RAX3000M(1G+32G)的规则文件。
           - ADG_Only_Gfw.txt 通用性好：使用指定的doh解析gfw的域名，使用其他dns解析其他域名
+          - ADG_hongguo_filter.txt 红果/番茄/抖音等国内App广告过滤规则，由 sync-hongguo-filter 工作流单独同步，不要手动删除
 
+          自动更新脚本见 main 分支 scripts/adguard_upstream_dns_file_update.sh。不要先删除旧规则文件再下载，下载失败会让规则文件变空、国内网站解析失败；脚本会先下载到临时文件、检查行数通过后再替换。
           ">README.md
           git config --global user.email "leiyanhui@gmail.com"
           git config --global user.name "joyanhui"
-          git add .
+          git add ADG_chinaDirect_WinUpdate_Gfw.txt ADG_Only_Gfw.txt README.md
           git commit -m "Update AdGuard DNS rules" || echo "No changes to commit"
           git push origin release_file
