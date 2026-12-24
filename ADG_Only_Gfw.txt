@@ -4492,9 +4492,8 @@
 [/zyxel.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/zzcloud.me/]https://d-o-h.you-cf-domain.com/your-suffix
 #----
-tls://dot.360.cn
-quic://dns.alidns.com:853
-tls://dot.pub
+https://120.53.53.53/dns-query
+https://223.5.5.5/dns-query
 https://dns.cloudflare.com/dns-query
 https://d-o-h.you-cf-domain.com/your-suffix
 
