@@ -1520,6 +1520,7 @@
 [/gjczz.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/glarity.app/]https://d-o-h.you-cf-domain.com/your-suffix
 [/glass8.eu/]https://d-o-h.you-cf-domain.com/your-suffix
+[/gle/]https://d-o-h.you-cf-domain.com/your-suffix
 [/global.bing.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/global.ssl.fastly.net/]https://d-o-h.you-cf-domain.com/your-suffix
 [/globaljihad.net/]https://d-o-h.you-cf-domain.com/your-suffix
@@ -1561,6 +1562,8 @@
 [/goodreaders.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/goodreads.com/]https://d-o-h.you-cf-domain.com/your-suffix
 [/goofind.com/]https://d-o-h.you-cf-domain.com/your-suffix
+[/goog/]https://d-o-h.you-cf-domain.com/your-suffix
+[/google/]https://d-o-h.you-cf-domain.com/your-suffix
 [/google.ac/]https://d-o-h.you-cf-domain.com/your-suffix
 [/google.ad/]https://d-o-h.you-cf-domain.com/your-suffix
 [/google.ae/]https://d-o-h.you-cf-domain.com/your-suffix
@@ -4149,6 +4152,7 @@
 [/weijingsheng.org/]https://d-o-h.you-cf-domain.com/your-suffix
 [/weiming.info/]https://d-o-h.you-cf-domain.com/your-suffix
 [/weisuo.ws/]https://d-o-h.you-cf-domain.com/your-suffix
+[/welib.gl/]https://d-o-h.you-cf-domain.com/your-suffix
 [/welt.de/]https://d-o-h.you-cf-domain.com/your-suffix
 [/wemigrate.org/]https://d-o-h.you-cf-domain.com/your-suffix
 [/wengewang.org/]https://d-o-h.you-cf-domain.com/your-suffix
