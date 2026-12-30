@@ -10604,6 +10604,10 @@
 [/allrace.com/]https://120.53.53.53/dns-query
 [/allred.vip/]https://120.53.53.53/dns-query
 [/allsafeip.com/]https://120.53.53.53/dns-query
+[/allsaints.group/]https://120.53.53.53/dns-query
+[/allsaints.site/]https://120.53.53.53/dns-query
+[/allsaints.tv/]https://120.53.53.53/dns-query
+[/allsaintsm.com/]https://120.53.53.53/dns-query
 [/allsaintsmusic.com/]https://120.53.53.53/dns-query
 [/allschool.com/]https://120.53.53.53/dns-query
 [/allschoolcdn.com/]https://120.53.53.53/dns-query
@@ -11857,6 +11861,9 @@
 [/aso114.com/]https://120.53.53.53/dns-query
 [/aso120.com/]https://120.53.53.53/dns-query
 [/asoasm.com/]https://120.53.53.53/dns-query
+[/asofme.com/]https://120.53.53.53/dns-query
+[/asofone.com/]https://120.53.53.53/dns-query
+[/asofone.xyz/]https://120.53.53.53/dns-query
 [/asosde.com/]https://120.53.53.53/dns-query
 [/asosoaiid.com/]https://120.53.53.53/dns-query
 [/asp168.com/]https://120.53.53.53/dns-query
@@ -12736,6 +12743,7 @@
 [/baiduxiaodai.com/]https://120.53.53.53/dns-query
 [/baiduxiaoshuo.com/]https://120.53.53.53/dns-query
 [/baiduyangguang.org/]https://120.53.53.53/dns-query
+[/baiduyijian.com/]https://120.53.53.53/dns-query
 [/baiduyun.com/]https://120.53.53.53/dns-query
 [/baiduyun.wiki/]https://120.53.53.53/dns-query
 [/baiduyuncdn.com/]https://120.53.53.53/dns-query
@@ -18113,6 +18121,7 @@
 [/cddscj.com/]https://120.53.53.53/dns-query
 [/cddsgk.com/]https://120.53.53.53/dns-query
 [/cddwlkj.com/]https://120.53.53.53/dns-query
+[/cddyjy.com/]https://120.53.53.53/dns-query
 [/cdeaa.com/]https://120.53.53.53/dns-query
 [/cdedu.com/]https://120.53.53.53/dns-query
 [/cdeledu.com/]https://120.53.53.53/dns-query
@@ -18850,6 +18859,7 @@
 [/cgris.net/]https://120.53.53.53/dns-query
 [/cgrpark.com/]https://120.53.53.53/dns-query
 [/cgrzzl.com/]https://120.53.53.53/dns-query
+[/cgsan.com/]https://120.53.53.53/dns-query
 [/cgsec.com/]https://120.53.53.53/dns-query
 [/cgsfusion.com/]https://120.53.53.53/dns-query
 [/cgsoft.net/]https://120.53.53.53/dns-query
@@ -25294,6 +25304,7 @@
 [/cys.world/]https://120.53.53.53/dns-query
 [/cysq.com/]https://120.53.53.53/dns-query
 [/cystool.com/]https://120.53.53.53/dns-query
+[/cysuo.com/]https://120.53.53.53/dns-query
 [/cyswkj.com/]https://120.53.53.53/dns-query
 [/cyswxa.com/]https://120.53.53.53/dns-query
 [/cysy-cn.com/]https://120.53.53.53/dns-query
@@ -28468,6 +28479,7 @@
 [/doubanio.com/]https://120.53.53.53/dns-query
 [/doubao-dev.com/]https://120.53.53.53/dns-query
 [/doubao.com/]https://120.53.53.53/dns-query
+[/doubao.link/]https://120.53.53.53/dns-query
 [/doubaoapps.com/]https://120.53.53.53/dns-query
 [/doubaocdn.com/]https://120.53.53.53/dns-query
 [/doubaozhidao.com/]https://120.53.53.53/dns-query
@@ -55270,6 +55282,7 @@
 [/kdclub.net/]https://120.53.53.53/dns-query
 [/kdcnu.com/]https://120.53.53.53/dns-query
 [/kdf.ink/]https://120.53.53.53/dns-query
+[/kdgalaxy.com/]https://120.53.53.53/dns-query
 [/kdgcsoft.com/]https://120.53.53.53/dns-query
 [/kdhaf.com/]https://120.53.53.53/dns-query
 [/kdhj-edu.net/]https://120.53.53.53/dns-query
@@ -71846,6 +71859,7 @@
 [/qianwanku.com/]https://120.53.53.53/dns-query
 [/qianwen.com/]https://120.53.53.53/dns-query
 [/qianwenai.com/]https://120.53.53.53/dns-query
+[/qianwenaiapi.com/]https://120.53.53.53/dns-query
 [/qianxiangbank.com/]https://120.53.53.53/dns-query
 [/qianxibj.net/]https://120.53.53.53/dns-query
 [/qianximiye.com/]https://120.53.53.53/dns-query
@@ -85261,6 +85275,7 @@
 [/tencentcloudipv6.com/]https://120.53.53.53/dns-query
 [/tencentcloudlab.com/]https://120.53.53.53/dns-query
 [/tencentcloudlive.com/]https://120.53.53.53/dns-query
+[/tencentcloudmaas.com/]https://120.53.53.53/dns-query
 [/tencentcloudmarket.com/]https://120.53.53.53/dns-query
 [/tencentcloudmq.com/]https://120.53.53.53/dns-query
 [/tencentcloudns.com/]https://120.53.53.53/dns-query
