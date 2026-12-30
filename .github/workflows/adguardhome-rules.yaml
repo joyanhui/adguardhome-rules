@@ -23,17 +23,17 @@ jobs:
           curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/direct-list.txt" -o /tmp/adg_tmp_direct.txt
           test -s /tmp/adg_tmp_direct.txt
           [ "$(wc -l < /tmp/adg_tmp_direct.txt)" -ge 50000 ]
-          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_direct.txt
+          sed "s/^full://g;/^regexp:.*$/d;s/:@[^ ]*$//g;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_direct.txt
 
           curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/win-update.txt" -o /tmp/adg_tmp_winupdate.txt
           test -s /tmp/adg_tmp_winupdate.txt
           [ "$(wc -l < /tmp/adg_tmp_winupdate.txt)" -ge 100 ]
-          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_winupdate.txt
+          sed "s/^full://g;/^regexp:.*$/d;s/:@[^ ]*$//g;s/^/[\//g;s/$/\/]https:\/\/120.53.53.53\/dns-query/g" -i /tmp/adg_tmp_winupdate.txt
 
           curl -sfL --retry 3 --max-time 120 "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/refs/heads/release/gfw.txt" -o /tmp/adg_tmp_gfw.txt
           test -s /tmp/adg_tmp_gfw.txt
           [ "$(wc -l < /tmp/adg_tmp_gfw.txt)" -ge 1000 ]
-          sed "s/^full://g;/^regexp:.*$/d;s/^/[\//g;s/$/\/]https:\/\/d-o-h.you-cf-domain.com\/your-suffix/g" -i /tmp/adg_tmp_gfw.txt
+          sed "s/^full://g;/^regexp:.*$/d;s/:@[^ ]*$//g;s/^/[\//g;s/$/\/]https:\/\/d-o-h.you-cf-domain.com\/your-suffix/g" -i /tmp/adg_tmp_gfw.txt
 
           echo "合并获取 ADG_chinaDirect_WinUpdate_Gfw ..."
           cat /tmp/adg_tmp_direct.txt > ADG_chinaDirect_WinUpdate_Gfw.txt
@@ -49,6 +49,7 @@ jobs:
           https://d-o-h.you-cf-domain.com/your-suffix
           " >> ADG_chinaDirect_WinUpdate_Gfw.txt
           [ "$(wc -l < ADG_chinaDirect_WinUpdate_Gfw.txt)" -ge 50000 ]
+          ! grep -q ':@' ADG_chinaDirect_WinUpdate_Gfw.txt
 
           echo "合并获取 ADG_Only_Gfw ..."
           cat /tmp/adg_tmp_gfw.txt > ADG_Only_Gfw.txt
@@ -60,6 +61,7 @@ jobs:
           https://d-o-h.you-cf-domain.com/your-suffix
           " >> ADG_Only_Gfw.txt
           [ "$(wc -l < ADG_Only_Gfw.txt)" -ge 1000 ]
+          ! grep -q ':@' ADG_Only_Gfw.txt
 
       - name: Commit and push changes
         run: |
